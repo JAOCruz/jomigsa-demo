@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Propuesta JOMIGSA — Arcova</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0a0a0a;
+      --navy-2: #111118;
+      --navy-3: #1a1a28;
+      --gold: #D4AF37;
+      --gold-light: #F0D060;
+      --gold-dark: #A08020;
+      --white: #ffffff;
+      --gray: #888899;
+      --gray-light: #ccccdd;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    body {
+      background: #f0f0f0;
+      font-family: var(--font-body);
+    }
+    @media print {
+      body { background: white; }
+      .page { box-shadow: none !important; margin: 0 !important; border-radius: 0 !important; }
+      .print-btn { display: none !important; }
+      .page { page-break-after: always; }
+      .page:last-child { page-break-after: avoid; }
+    }
+
+    /* PRINT BUTTON */
+    .print-btn {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      z-index: 999;
+      padding: 0.85rem 1.75rem;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(212,175,55,0.4);
+    }
+    .print-btn:hover { background: var(--gold-light); }
+
+    /* PAGE */
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 2rem auto;
+      background: var(--navy);
+      color: var(--white);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    }
+    .page-inner {
+      padding: 3rem 3.5rem;
+      min-height: 297mm;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== PAGE 1: COVER ===== */
+    .cover {
+      background:
+        radial-gradient(ellipse 120% 80% at 50% 0%, rgba(212,175,55,0.1) 0%, transparent 60%),
+        var(--navy);
+    }
+    .cover-inner {
+      min-height: 297mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 3.5rem;
+    }
+    .cover-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cover-logo {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+    }
+    .cover-from {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--gray);
+      letter-spacing: 0.15em;
+      text-align: right;
+    }
+    .cover-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .cover-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    .cover-title {
+      font-family: var(--font-display);
+      font-size: 4.5rem;
+      line-height: 1;
+      letter-spacing: 0.02em;
+      margin-bottom: 1rem;
+    }
+    .cover-title em { font-style: normal; color: var(--gold); }
+    .cover-subtitle {
+      font-size: 1.1rem;
+      color: var(--gray-light);
+      font-weight: 300;
+      line-height: 1.6;
+      max-width: 450px;
+      margin-bottom: 3rem;
+    }
+    .cover-divider {
+      width: 80px;
+      height: 2px;
+      background: var(--gold);
+      margin-bottom: 3rem;
+    }
+    .cover-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+    }
+    .meta-item {}
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--gray);
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+    .meta-val {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .cover-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(212,175,55,0.15);
+    }
+    .cover-confidential {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: var(--gray);
+    }
+    .cover-page-num {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+    /* Grid decoration */
+    .cover-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(212,175,55,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212,175,55,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+    .cover-accent {
+      position: absolute;
+      right: -60px; top: 50%;
+      transform: translateY(-50%);
+      width: 200px; height: 200px;
+      border: 1px solid rgba(212,175,55,0.1);
+      border-radius: 50%;
+    }
+    .cover-accent-2 {
+      position: absolute;
+      right: -20px; top: 50%;
+      transform: translateY(-50%);
+      width: 280px; height: 280px;
+      border: 1px solid rgba(212,175,55,0.06);
+      border-radius: 50%;
+    }
+
+    /* ===== PAGE HEADER (pages 2+) ===== */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(212,175,55,0.15);
+      margin-bottom: 2.5rem;
+    }
+    .ph-logo {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+    }
+    .ph-section {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--gray);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .page-footer {
+      margin-top: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(212,175,55,0.1);
+    }
+    .pf-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--gray);
+      letter-spacing: 0.12em;
+    }
+    .pf-num {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--gold);
+    }
+
+    /* ===== CONTENT ELEMENTS ===== */
+    h2 {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      letter-spacing: 0.03em;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    h2 em { font-style: normal; color: var(--gold); }
+    .section-intro {
+      font-size: 0.95rem;
+      color: var(--gray-light);
+      font-weight: 300;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      max-width: 500px;
+    }
+
+    /* PROBLEM / SOLUTION */
+    .prob-sol {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .prob-card {
+      background: rgba(244,67,54,0.06);
+      border: 1px solid rgba(244,67,54,0.2);
+      padding: 1.5rem;
+    }
+    .sol-card {
+      background: rgba(76,175,80,0.06);
+      border: 1px solid rgba(76,175,80,0.2);
+      padding: 1.5rem;
+    }
+    .ps-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .prob-card .ps-label { color: #f44336; }
+    .sol-card .ps-label { color: #4caf50; }
+    .ps-item {
+      display: flex;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--gray-light);
+      margin-bottom: 0.6rem;
+      line-height: 1.5;
+    }
+    .ps-bullet { flex-shrink: 0; }
+
+    /* FEATURE LIST */
+    .feature-section {
+      margin-bottom: 1.5rem;
+    }
+    .feature-title {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--gray-light);
+      line-height: 1.5;
+      padding: 0.4rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .feature-item:last-child { border-bottom: none; }
+    .fi-check { color: var(--gold); flex-shrink: 0; }
+
+    /* SCOPE TABLE */
+    .scope-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.5rem;
+      font-size: 0.85rem;
+    }
+    .scope-table th {
+      text-align: left;
+      padding: 0.75rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      color: var(--gray);
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(212,175,55,0.15);
+      background: rgba(212,175,55,0.04);
+    }
+    .scope-table td {
+      padding: 0.75rem 1rem;
+      color: var(--gray-light);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      vertical-align: top;
+    }
+    .scope-table tr:hover td { background: rgba(212,175,55,0.03); }
+    .scope-table .cat {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      letter-spacing: 0.05em;
+      color: var(--white);
+    }
+    .scope-table .tag {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .tag-inc { background: rgba(76,175,80,0.15); color: #4caf50; }
+    .tag-opt { background: rgba(212,175,55,0.12); color: var(--gold); }
+
+    /* TIMELINE */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 80px 1px 1fr;
+      gap: 0 1.5rem;
+      min-height: 80px;
+    }
+    .tl-week {
+      text-align: right;
+      padding-top: 0.25rem;
+    }
+    .tl-week-num {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .tl-week-label {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      color: var(--gray);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+    .tl-line {
+      background: rgba(212,175,55,0.2);
+      position: relative;
+    }
+    .tl-dot {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .tl-content {
+      padding: 0.25rem 0 1.5rem;
+    }
+    .tl-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+    }
+    .tl-desc {
+      font-size: 0.8rem;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+
+    /* PRICING */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .price-card {
+      border: 1px solid rgba(212,175,55,0.12);
+      padding: 1.5rem;
+      position: relative;
+      background: var(--navy-3);
+    }
+    .price-card.featured {
+      border-color: var(--gold);
+      background: rgba(212,175,55,0.06);
+    }
+    .price-badge {
+      position: absolute;
+      top: -1px; right: 1rem;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+    }
+    .price-tier {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--gray);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .price-name {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+    .price-amount {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .price-currency {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--gray);
+      margin-bottom: 1rem;
+    }
+    .price-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .price-items li {
+      font-size: 0.78rem;
+      color: var(--gray-light);
+      display: flex;
+      gap: 0.4rem;
+      line-height: 1.4;
+    }
+    .price-items .check { color: var(--gold); }
+
+    /* INVESTMENT SUMMARY */
+    .inv-summary {
+      background: linear-gradient(135deg, rgba(212,175,55,0.08) 0%, rgba(212,175,55,0.03) 100%);
+      border: 1px solid rgba(212,175,55,0.25);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+    }
+    .inv-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(212,175,55,0.08);
+      font-size: 0.9rem;
+    }
+    .inv-row:last-child { border-bottom: none; }
+    .inv-label { color: var(--gray-light); }
+    .inv-val { font-family: var(--font-mono); color: var(--gold); font-weight: 700; }
+    .inv-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 2px solid rgba(212,175,55,0.3);
+    }
+    .inv-total-label {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      letter-spacing: 0.05em;
+    }
+    .inv-total-val {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    /* TERMS */
+    .terms-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .terms-card {
+      background: var(--navy-3);
+      border: 1px solid rgba(212,175,55,0.1);
+      padding: 1.25rem;
+    }
+    .terms-title {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+    .terms-content {
+      font-size: 0.82rem;
+      color: var(--gray-light);
+      line-height: 1.6;
+    }
+
+    /* CTA FINAL */
+    .final-cta {
+      background: linear-gradient(135deg, rgba(212,175,55,0.12) 0%, transparent 100%);
+      border: 1px solid rgba(212,175,55,0.25);
+      padding: 2.5rem;
+      text-align: center;
+    }
+    .final-cta-title {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+    }
+    .final-cta-title em { font-style: normal; color: var(--gold); }
+    .final-cta-sub {
+      font-size: 0.9rem;
+      color: var(--gray-light);
+      margin-bottom: 1.5rem;
+      font-weight: 300;
+    }
+    .final-contact {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+    .contact-item { text-align: center; }
+    .contact-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: var(--gray);
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+    .contact-val {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .contact-val.gold { color: var(--gold); }
+
+    /* SIGNATURE BLOCK */
+    .sig-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      margin-top: 2rem;
+    }
+    .sig-line {
+      border-top: 1px solid rgba(212,175,55,0.3);
+      padding-top: 0.5rem;
+    }
+    .sig-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--gray);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .sig-name {
+      font-size: 0.85rem;
+      color: var(--gray-light);
+      margin-top: 0.25rem;
+    }
+  </style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">🖨️ Guardar como PDF</button>
+
+<!-- ===========================
+     PAGE 1: COVER
+=========================== -->
+<div class="page cover">
+  <div class="cover-grid"></div>
+  <div class="cover-accent"></div>
+  <div class="cover-accent-2"></div>
+  <div class="cover-inner">
+    <div class="cover-top">
+      <div class="cover-logo">ARCOVA</div>
+      <div class="cover-from">
+        Preparado por: Juan Ortiz<br>
+        arcova.dev · Software & Automatización
+      </div>
+    </div>
+    <div class="cover-center">
+      <div class="cover-eyebrow">⟡ Propuesta comercial confidencial</div>
+      <h1 class="cover-title">
+        Plataforma<br>Digital <em>JOMIGSA</em>
+      </h1>
+      <p class="cover-subtitle">
+        Website OTC premium + Dashboard cliente + Soporte técnico. La presencia digital que tu negocio de criptomonedas necesita en República Dominicana.
+      </p>
+      <div class="cover-divider"></div>
+      <div class="cover-meta">
+        <div class="meta-item">
+          <div class="meta-label">Preparado para</div>
+          <div class="meta-val">JOMIGSA</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Fecha</div>
+          <div class="meta-val">Abril 2025</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Inversión estimada</div>
+          <div class="meta-val" style="color:#D4AF37">$3,000 – $4,500 USD</div>
+        </div>
+      </div>
+    </div>
+    <div class="cover-bottom">
+      <div class="cover-confidential">CONFIDENCIAL · USO EXCLUSIVO JOMIGSA</div>
+      <div class="cover-page-num">01 / 07</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     PAGE 2: RESUMEN EJECUTIVO
+=========================== -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="ph-logo">JOMIGSA</div>
+      <div class="ph-section">Resumen Ejecutivo</div>
+    </div>
+
+    <h2>El mercado cripto en <em>RD</em></h2>
+    <p class="section-intro">
+      El trading de criptomonedas en República Dominicana crece sin parar. Sin embargo, la mayoría de los negocios OTC locales operan sin presencia digital, perdiendo credibilidad y clientes potenciales. JOMIGSA tiene la oportunidad de liderar el mercado.
+    </p>
+
+    <div class="prob-sol">
+      <div class="prob-card">
+        <div class="ps-label">⚠ El problema actual</div>
+        <div class="ps-item"><span class="ps-bullet">✗</span> Sin sitio web profesional, el negocio no aparece en búsquedas</div>
+        <div class="ps-item"><span class="ps-bullet">✗</span> Clientes dudan de la legitimidad sin presencia online</div>
+        <div class="ps-item"><span class="ps-bullet">✗</span> No hay panel para que los clientes vean su historial</div>
+        <div class="ps-item"><span class="ps-bullet">✗</span> Todo el proceso es manual y sin trazabilidad digital</div>
+        <div class="ps-item"><span class="ps-bullet">✗</span> Competidores extranjeros ganan terreno por imagen profesional</div>
+      </div>
+      <div class="sol-card">
+        <div class="ps-label">✓ La solución ARCOVA</div>
+        <div class="ps-item"><span class="ps-bullet">✓</span> Website premium que comunica confianza y seriedad</div>
+        <div class="ps-item"><span class="ps-bullet">✓</span> Dashboard donde clientes ven portafolio y transacciones</div>
+        <div class="ps-item"><span class="ps-bullet">✓</span> Tasas de cambio y formulario de operación integrados</div>
+        <div class="ps-item"><span class="ps-bullet">✓</span> Integración directa con WhatsApp para cerrar negocios</div>
+        <div class="ps-item"><span class="ps-bullet">✓</span> Diseño de agencia premium al costo de un freelancer local</div>
+      </div>
+    </div>
+
+    <h2 style="font-size:1.6rem;margin-bottom:1rem">Por qué <em>ahora</em></h2>
+    <p style="font-size:0.85rem;color:var(--gray-light);line-height:1.7;margin-bottom:1.5rem">
+      El mercado OTC en RD está en plena expansión. Los primeros en consolidar una marca digital reconocible capturarán la mayoría del mercado. Cada semana sin presencia digital es terreno cedido a la competencia.
+    </p>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem">
+      <div style="background:var(--navy-3);border:1px solid rgba(212,175,55,0.12);padding:1.25rem;text-align:center">
+        <div style="font-family:var(--font-display);font-size:2.5rem;color:var(--gold);line-height:1">+40%</div>
+        <div style="font-size:0.78rem;color:var(--gray);margin-top:0.3rem">Crecimiento anual<br>cripto en Latinoamérica</div>
+      </div>
+      <div style="background:var(--navy-3);border:1px solid rgba(212,175,55,0.12);padding:1.25rem;text-align:center">
+        <div style="font-family:var(--font-display);font-size:2.5rem;color:var(--gold);line-height:1">85%</div>
+        <div style="font-size:0.78rem;color:var(--gray);margin-top:0.3rem">Usuarios buscan en Google<br>antes de contactar</div>
+      </div>
+      <div style="background:var(--navy-3);border:1px solid rgba(212,175,55,0.12);padding:1.25rem;text-align:center">
+        <div style="font-family:var(--font-display);font-size:2.5rem;color:var(--gold);line-height:1">3x</div>
+        <div style="font-size:0.78rem;color:var(--gray);margin-top:0.3rem">Mayor conversión con<br>presencia digital profesional</div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <div class="pf-label">JOMIGSA · Propuesta Comercial · Arcova 2025</div>
+      <div class="pf-num">02 / 07</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     PAGE 3: WEBSITE
+=========================== -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="ph-logo">JOMIGSA</div>
+      <div class="ph-section">Módulo 1 — Website Premium</div>
+    </div>
+
+    <h2>Website <em>OTC Premium</em></h2>
+    <p class="section-intro">Un sitio web que impacta desde el primer scroll. Diseñado para convertir visitas en contactos de WhatsApp y reflejar la profesionalidad de JOMIGSA.</p>
+
+    <div class="feature-section">
+      <div class="feature-title">🎨 Diseño & Experiencia</div>
+      <div class="feature-list">
+        <div class="feature-item"><span class="fi-check">◆</span> Diseño dark mode premium con paleta navy + gold exclusiva JOMIGSA</div>
+        <div class="feature-item"><span class="fi-check">◆</span> Animaciones GSAP ScrollTrigger en todas las secciones (parallax, fade, stagger)</div>
+        <div class="feature-item"><span class="fi-check">◆</span> Smooth scroll con Lenis — experiencia fluida y premium</div>
+        <div class="feature-item"><span class="fi-check">◆</span> Cursor personalizado con efecto gold en desktop</div>
+        <div class="feature-item"><span class="fi-check">◆</span> Preloader con animación de marca JOMIGSA</div>
+        <div class="feature-item"><span class="fi-check">◆</span> Tipografía trifecta: Bebas Neue + Inter + JetBrains Mono</div>
+      </div>
+    </div>
+
+    <div class="feature-section">
+      <div class="feature-title">📄 Secciones incluidas</div>
+      <div class="feature-list">
+        <div class="feature-item"><span class="fi-check">◆</span> <strong>Hero:</strong> "Compra y vende criptomonedas de forma directa y segura" con CTA a WhatsApp</div>
+        <div class="feature-item"><span class="fi-check">◆</span> <strong>Ticker:</strong> Precios en tiempo real BTC, ETH, USDT, USDC, SOL, BNB en RD$</div>
+        <div class="feature-item"><span class="fi-check">◆</span> <strong>Cómo funciona:</strong> 3 pasos con animaciones de entrada</div>
+        <div class="feature-item"><span class="fi-check">◆</span> <strong>Por qué JOMIGSA:</strong> 6 cards de ventajas competitivas</div>
+        <div class="feature-item"><span class="fi-check">◆</span> <strong>Criptomonedas:</strong> Cards con precios e iconos para las 6 monedas</div>
+        <div class="feature-item"><span class="fi-check">◆</span> <strong>Horario:</strong> Sección de atención 9PM-10PM con CTA WhatsApp</div>
+        <div class="feature-item"><span class="fi-check">◆</span> <strong>FAQ:</strong> 6 preguntas frecuentes con accordion animado</div>
+        <div class="feature-item"><span class="fi-check">◆</span> <strong>CTA final + Footer</strong> con links y aviso legal</div>
+      </div>
+    </div>
+
+    <div class="feature-section">
+      <div class="feature-title">📱 Técnico</div>
+      <div class="feature-list">
+        <div class="feature-item"><span class="fi-check">◆</span> Mobile-first, 100% responsive — perfecto en celular y desktop</div>
+        <div class="feature-item"><span class="fi-check">◆</span> SEO básico incluido (meta tags, OG tags, descripción)</div>
+        <div class="feature-item"><span class="fi-check">◆</span> Velocidad optimizada — carga en menos de 3 segundos</div>
+        <div class="feature-item"><span class="fi-check">◆</span> Hosting en Netlify (CDN global, HTTPS, dominio personalizable)</div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <div class="pf-label">JOMIGSA · Propuesta Comercial · Arcova 2025</div>
+      <div class="pf-num">03 / 07</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     PAGE 4: DASHBOARD
+=========================== -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="ph-logo">JOMIGSA</div>
+      <div class="ph-section">Módulo 2 — Dashboard Cliente</div>
+    </div>
+
+    <h2>Portal <em>privado</em> del cliente</h2>
+    <p class="section-intro">Un dashboard profesional donde cada cliente puede ver su portafolio, historial de operaciones, tasas en tiempo real y solicitar nuevas operaciones.</p>
+
+    <div class="feature-section">
+      <div class="feature-title">🔐 Login & Seguridad</div>
+      <div class="feature-list">
+        <div class="feature-item"><span class="fi-check">◆</span> Pantalla de login con email + contraseña</div>
+        <div class="feature-item"><span class="fi-check">◆</span> Sesión segura, logout automático por inactividad</div>
+        <div class="feature-item"><span class="fi-check">◆</span> Cada cliente ve solo sus propios datos</div>
+      </div>
+    </div>
+
+    <div class="feature-section">
+      <div class="feature-title">📊 Módulos del dashboard</div>
+      <div class="feature-list">
+        <div class="feature-item"><span class="fi-check">◆</span> <strong>Portfolio:</strong> Balance total en RD$, cambio del día, holdings por cripto con barra visual</div>
+        <div class="feature-item"><span class="fi-check">◆</span> <strong>Transacciones:</strong> Historial completo con fecha, tipo, monto, tasa y estado (completada/pendiente/procesando)</div>
+        <div class="feature-item"><span class="fi-check">◆</span> <strong>Tasas de cambio:</strong> Precios bid/ask actuales para BTC, ETH, USDT, USDC, SOL, BNB en RD$</div>
+        <div class="feature-item"><span class="fi-check">◆</span> <strong>Operar:</strong> Formulario compra/venta con conversión automática cripto ↔ RD$ → envía a WhatsApp</div>
+      </div>
+    </div>
+
+    <div class="feature-section">
+      <div class="feature-title">🎨 Diseño del dashboard</div>
+      <div class="feature-list">
+        <div class="feature-item"><span class="fi-check">◆</span> Misma paleta navy + gold — coherente con el website</div>
+        <div class="feature-item"><span class="fi-check">◆</span> Sidebar navegación + topbar con reloj en tiempo real</div>
+        <div class="feature-item"><span class="fi-check">◆</span> Mini charts CSS para visualización de precios</div>
+        <div class="feature-item"><span class="fi-check">◆</span> Responsive — funciona en móvil con menú lateral desplegable</div>
+        <div class="feature-item"><span class="fi-check">◆</span> Indicadores visuales: verde (completado), amarillo (pendiente), rojo (venta)</div>
+      </div>
+    </div>
+
+    <div style="background:rgba(212,175,55,0.06);border:1px solid rgba(212,175,55,0.2);padding:1.25rem;margin-top:0.5rem">
+      <div style="font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.18em;color:var(--gold);text-transform:uppercase;margin-bottom:0.5rem">🔗 Credenciales demo</div>
+      <div style="font-size:0.85rem;color:var(--gray-light)">
+        Email: <strong style="color:var(--white);font-family:var(--font-mono)">demo@jomigsa.com</strong> &nbsp;·&nbsp;
+        Contraseña: <strong style="color:var(--white);font-family:var(--font-mono)">demo123</strong>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <div class="pf-label">JOMIGSA · Propuesta Comercial · Arcova 2025</div>
+      <div class="pf-num">04 / 07</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     PAGE 5: ALCANCE / TIMELINE
+=========================== -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="ph-logo">JOMIGSA</div>
+      <div class="ph-section">Alcance & Cronograma</div>
+    </div>
+
+    <h2>Qué está <em>incluido</em></h2>
+    <p class="section-intro" style="margin-bottom:1.5rem">Todo lo que necesitas para lanzar JOMIGSA online, sin surpresas.</p>
+
+    <table class="scope-table">
+      <thead>
+        <tr>
+          <th>Módulo</th>
+          <th>Entregable</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cat">Website Premium</td>
+          <td>Sitio completo 7 secciones, animaciones GSAP, responsive</td>
+          <td><span class="tag tag-inc">Incluido</span></td>
+        </tr>
+        <tr>
+          <td class="cat">Dashboard Cliente</td>
+          <td>Portal login + 4 módulos (portfolio, txs, tasas, trade)</td>
+          <td><span class="tag tag-inc">Incluido</span></td>
+        </tr>
+        <tr>
+          <td class="cat">Hosting Netlify</td>
+          <td>Deploy, dominio .netlify.app + config HTTPS</td>
+          <td><span class="tag tag-inc">Incluido</span></td>
+        </tr>
+        <tr>
+          <td class="cat">Dominio personalizado</td>
+          <td>jomigsa.com u otro (cliente paga registro anual ~$15)</td>
+          <td><span class="tag tag-opt">Opcional</span></td>
+        </tr>
+        <tr>
+          <td class="cat">Soporte 30 días</td>
+          <td>Correcciones, ajustes de texto/precios por WhatsApp</td>
+          <td><span class="tag tag-inc">Incluido</span></td>
+        </tr>
+        <tr>
+          <td class="cat">Precios en tiempo real</td>
+          <td>Integración API CoinGecko (gratuita)</td>
+          <td><span class="tag tag-opt">Fase 2</span></td>
+        </tr>
+        <tr>
+          <td class="cat">Backend de usuarios</td>
+          <td>Auth real (Supabase), múltiples clientes</td>
+          <td><span class="tag tag-opt">Fase 2</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 style="font-size:1.6rem;margin-bottom:1.5rem">Cronograma de <em>entrega</em></h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-week"><div class="tl-week-num">S1</div><div class="tl-week-label">Días 1–3</div></div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">Kickoff & Diseño base</div>
+          <div class="tl-desc">Revisión de brief, confirmación de paleta y contenido. Primera versión del website para aprobación.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-week"><div class="tl-week-num">S1</div><div class="tl-week-label">Días 4–5</div></div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">Revisiones website</div>
+          <div class="tl-desc">Incorporación de feedback, ajuste de textos y animaciones. Aprobación final del sitio web.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-week"><div class="tl-week-num">S2</div><div class="tl-week-label">Días 6–8</div></div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">Dashboard desarrollo</div>
+          <div class="tl-desc">Construcción del portal cliente: login, portfolio, historial de transacciones, tasas y formulario de trade.</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-week"><div class="tl-week-num">S2</div><div class="tl-week-label">Días 9–10</div></div>
+        <div class="tl-line"><div class="tl-dot"></div></div>
+        <div class="tl-content">
+          <div class="tl-title">QA & Deploy</div>
+          <div class="tl-desc">Pruebas en todos los dispositivos, optimización de velocidad, deploy a Netlify. Entrega de credenciales y documentación.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <div class="pf-label">JOMIGSA · Propuesta Comercial · Arcova 2025</div>
+      <div class="pf-num">05 / 07</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     PAGE 6: INVERSIÓN
+=========================== -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="ph-logo">JOMIGSA</div>
+      <div class="ph-section">Inversión</div>
+    </div>
+
+    <h2>Planes de <em>inversión</em></h2>
+    <p class="section-intro">Tres opciones según el alcance de tu proyecto. Sin sorpresas ni cobros ocultos.</p>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-tier">Tier 1</div>
+        <div class="price-name">Starter</div>
+        <div class="price-amount">$2,500</div>
+        <div class="price-currency">USD · Pago único</div>
+        <ul class="price-items">
+          <li><span class="check">◆</span> Website premium 7 secciones</li>
+          <li><span class="check">◆</span> Mobile-first + SEO básico</li>
+          <li><span class="check">◆</span> GSAP animations</li>
+          <li><span class="check">◆</span> Hosting Netlify</li>
+          <li><span class="check">◆</span> Soporte 15 días</li>
+        </ul>
+      </div>
+      <div class="price-card featured">
+        <div class="price-badge">Recomendado</div>
+        <div class="price-tier">Tier 2</div>
+        <div class="price-name">Profesional</div>
+        <div class="price-amount">$3,500</div>
+        <div class="price-currency">USD · Pago único</div>
+        <ul class="price-items">
+          <li><span class="check">◆</span> Todo el Tier 1</li>
+          <li><span class="check">◆</span> Dashboard cliente completo</li>
+          <li><span class="check">◆</span> Portal login + 4 módulos</li>
+          <li><span class="check">◆</span> Integración WhatsApp trade</li>
+          <li><span class="check">◆</span> Soporte 30 días</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">Tier 3</div>
+        <div class="price-name">Enterprise</div>
+        <div class="price-amount">$5,000</div>
+        <div class="price-currency">USD · Pago único</div>
+        <ul class="price-items">
+          <li><span class="check">◆</span> Todo el Tier 2</li>
+          <li><span class="check">◆</span> Backend real (Supabase)</li>
+          <li><span class="check">◆</span> Multi-usuario</li>
+          <li><span class="check">◆</span> API precios tiempo real</li>
+          <li><span class="check">◆</span> Soporte 60 días</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 style="font-size:1.5rem;margin-bottom:1rem">Resumen de <em>inversión</em> (Tier 2)</h2>
+    <div class="inv-summary">
+      <div class="inv-row">
+        <span class="inv-label">Website Premium (7 secciones, GSAP, responsive)</span>
+        <span class="inv-val">$1,800 USD</span>
+      </div>
+      <div class="inv-row">
+        <span class="inv-label">Dashboard cliente (login + 4 módulos)</span>
+        <span class="inv-val">$1,200 USD</span>
+      </div>
+      <div class="inv-row">
+        <span class="inv-label">Deploy & configuración Netlify</span>
+        <span class="inv-val">$200 USD</span>
+      </div>
+      <div class="inv-row">
+        <span class="inv-label">Soporte técnico 30 días</span>
+        <span class="inv-val">$300 USD</span>
+      </div>
+      <div class="inv-total">
+        <span class="inv-total-label">TOTAL INVERSIÓN</span>
+        <span class="inv-total-val">$3,500 USD</span>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+      <div style="background:var(--navy-3);border:1px solid rgba(212,175,55,0.12);padding:1.25rem">
+        <div style="font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.18em;color:var(--gold);text-transform:uppercase;margin-bottom:0.5rem">Forma de pago</div>
+        <div style="font-size:0.85rem;color:var(--gray-light);line-height:1.6">
+          50% al inicio del proyecto<br>
+          50% en la entrega final<br>
+          <span style="color:var(--gray);font-size:0.78rem">Transferencia bancaria · Cripto</span>
+        </div>
+      </div>
+      <div style="background:var(--navy-3);border:1px solid rgba(212,175,55,0.12);padding:1.25rem">
+        <div style="font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.18em;color:var(--gold);text-transform:uppercase;margin-bottom:0.5rem">Garantía</div>
+        <div style="font-size:0.85rem;color:var(--gray-light);line-height:1.6">
+          Si no estás satisfecho al 80% de entrega, revisamos sin costo adicional hasta tu aprobación.
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <div class="pf-label">JOMIGSA · Propuesta Comercial · Arcova 2025</div>
+      <div class="pf-num">06 / 07</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===========================
+     PAGE 7: TÉRMINOS & CIERRE
+=========================== -->
+<div class="page">
+  <div class="page-inner">
+    <div class="page-header">
+      <div class="ph-logo">JOMIGSA</div>
+      <div class="ph-section">Términos & Próximos pasos</div>
+    </div>
+
+    <h2>Términos & <em>condiciones</em></h2>
+    <p class="section-intro">Todo claro antes de empezar. Sin letra pequeña.</p>
+
+    <div class="terms-grid">
+      <div class="terms-card">
+        <div class="terms-title">📋 Alcance del proyecto</div>
+        <div class="terms-content">El alcance está definido en este documento. Cambios mayores al 20% del scope original pueden implicar ajuste de precio y plazo, acordado previamente con el cliente.</div>
+      </div>
+      <div class="terms-card">
+        <div class="terms-title">📅 Plazo de entrega</div>
+        <div class="terms-content">10 días hábiles desde la recepción del pago inicial y aprobación de brief. Revisiones ilimitadas dentro del alcance acordado.</div>
+      </div>
+      <div class="terms-card">
+        <div class="terms-title">🔒 Confidencialidad</div>
+        <div class="terms-content">Toda información compartida por JOMIGSA es tratada con estricta confidencialidad. Arcova no comparte datos del cliente con terceros.</div>
+      </div>
+      <div class="terms-card">
+        <div class="terms-title">💳 Propiedad</div>
+        <div class="terms-content">Al completarse el pago total, JOMIGSA adquiere la propiedad completa del código y diseño del proyecto. Arcova puede mostrar el trabajo en su portfolio.</div>
+      </div>
+      <div class="terms-card">
+        <div class="terms-title">🛠 Mantenimiento</div>
+        <div class="terms-content">30 días de soporte post-lanzamiento incluidos. Planes de mantenimiento mensual disponibles desde $150 USD/mes para actualizaciones continuas.</div>
+      </div>
+      <div class="terms-card">
+        <div class="terms-title">⚡ Vigencia</div>
+        <div class="terms-content">Esta propuesta tiene vigencia de 15 días desde su fecha de emisión. Los precios pueden variar pasado este período.</div>
+      </div>
+    </div>
+
+    <div class="final-cta">
+      <div class="final-cta-title">¿Listo para <em>empezar</em>?</div>
+      <div class="final-cta-sub">Iniciamos en 24h tras la firma. La plataforma lista en 10 días.</div>
+      <div class="final-contact">
+        <div class="contact-item">
+          <div class="contact-label">WhatsApp</div>
+          <div class="contact-val gold">+1 (809) 880-2016</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Email</div>
+          <div class="contact-val">notmeee00@gmail.com</div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-label">Presentado por</div>
+          <div class="contact-val">Juan Ortiz · Arcova</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sig-block">
+      <div>
+        <div style="height:40px"></div>
+        <div class="sig-line">
+          <div class="sig-label">Firma — Cliente / JOMIGSA</div>
+          <div class="sig-name">Nombre: ___________________________</div>
+        </div>
+      </div>
+      <div>
+        <div style="height:40px"></div>
+        <div class="sig-line">
+          <div class="sig-label">Firma — Proveedor / Arcova</div>
+          <div class="sig-name">Juan Ortiz — Arcova</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-footer">
+      <div class="pf-label">JOMIGSA · Propuesta Comercial · Arcova 2025</div>
+      <div class="pf-num">07 / 07</div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

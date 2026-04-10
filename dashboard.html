@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JOMIGSA Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #0a0a0a;
+      --navy-2: #111118;
+      --navy-3: #1a1a28;
+      --navy-4: #141420;
+      --gold: #D4AF37;
+      --gold-light: #F0D060;
+      --gold-dark: #A08020;
+      --white: #ffffff;
+      --gray: #888899;
+      --gray-light: #ccccdd;
+      --green: #4caf50;
+      --red: #f44336;
+      --orange: #ff9800;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --sidebar: 260px;
+    }
+    html, body { height: 100%; }
+    body {
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { border: none; background: none; font-family: inherit; cursor: pointer; }
+
+    /* ===========================
+       LOGIN PAGE
+    =========================== */
+    #loginPage {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, rgba(212,175,55,0.06) 0%, transparent 70%),
+        var(--navy);
+      padding: 2rem;
+    }
+    .login-box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--navy-2);
+      border: 1px solid rgba(212,175,55,0.15);
+      padding: 3rem;
+    }
+    .login-logo {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      color: var(--gold);
+      letter-spacing: 0.15em;
+      margin-bottom: 0.5rem;
+    }
+    .login-sub {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--gray);
+      text-transform: uppercase;
+      margin-bottom: 2.5rem;
+    }
+    .login-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+    }
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    .form-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--gray);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .form-input {
+      width: 100%;
+      background: var(--navy-3);
+      border: 1px solid rgba(212,175,55,0.15);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      padding: 0.85rem 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus {
+      border-color: var(--gold);
+    }
+    .form-input::placeholder { color: var(--gray); }
+    .login-btn {
+      width: 100%;
+      padding: 1rem;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-top: 0.5rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .login-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .login-hint {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+    .login-hint span { color: var(--gold); font-family: var(--font-mono); font-size: 0.75rem; }
+    .login-err {
+      display: none;
+      background: rgba(244,67,54,0.12);
+      border: 1px solid rgba(244,67,54,0.3);
+      color: #f44336;
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+    .login-err.show { display: block; }
+
+    /* ===========================
+       DASHBOARD LAYOUT
+    =========================== */
+    #dashPage { display: none; min-height: 100vh; }
+    .dash-layout {
+      display: grid;
+      grid-template-columns: var(--sidebar) 1fr;
+      min-height: 100vh;
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      background: var(--navy-2);
+      border-right: 1px solid rgba(212,175,55,0.1);
+      display: flex;
+      flex-direction: column;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .sidebar-brand {
+      padding: 1.75rem 1.5rem;
+      border-bottom: 1px solid rgba(212,175,55,0.1);
+    }
+    .sidebar-logo {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+    }
+    .sidebar-tagline {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--gray);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .sidebar-user {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid rgba(212,175,55,0.08);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .user-avatar {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+    .user-name {
+      font-size: 0.85rem;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+    .user-role {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .sidebar-nav {
+      flex: 1;
+      padding: 1.5rem 0;
+    }
+    .nav-section-label {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      color: var(--gray);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 0 1.5rem;
+      margin-bottom: 0.5rem;
+      margin-top: 1rem;
+    }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1.5rem;
+      font-size: 0.875rem;
+      color: var(--gray-light);
+      transition: background 0.15s, color 0.15s;
+      border-left: 2px solid transparent;
+      cursor: pointer;
+    }
+    .nav-item:hover { background: rgba(212,175,55,0.05); color: var(--white); }
+    .nav-item.active {
+      color: var(--gold);
+      background: rgba(212,175,55,0.08);
+      border-left-color: var(--gold);
+    }
+    .nav-icon { font-size: 1rem; width: 20px; text-align: center; }
+    .sidebar-bottom {
+      padding: 1.25rem 1.5rem;
+      border-top: 1px solid rgba(212,175,55,0.1);
+    }
+    .logout-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.65rem 1rem;
+      width: 100%;
+      font-size: 0.85rem;
+      color: var(--gray);
+      transition: color 0.2s;
+      text-align: left;
+    }
+    .logout-btn:hover { color: var(--red); }
+
+    /* MAIN CONTENT */
+    .dash-main {
+      background: var(--navy);
+      overflow-y: auto;
+    }
+    .dash-topbar {
+      background: var(--navy-2);
+      border-bottom: 1px solid rgba(212,175,55,0.1);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .topbar-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      letter-spacing: 0.05em;
+    }
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .topbar-badge {
+      background: rgba(212,175,55,0.12);
+      border: 1px solid rgba(212,175,55,0.25);
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      padding: 0.3rem 0.75rem;
+      text-transform: uppercase;
+    }
+    .topbar-time {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--gray);
+    }
+    .dash-content {
+      padding: 2rem;
+    }
+
+    /* ===========================
+       TABS
+    =========================== */
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* ===========================
+       PORTFOLIO TAB
+    =========================== */
+    .portfolio-hero {
+      background: linear-gradient(135deg, var(--navy-3) 0%, #1a1a28 100%);
+      border: 1px solid rgba(212,175,55,0.12);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .portfolio-total-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: var(--gray);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .portfolio-total {
+      font-family: var(--font-display);
+      font-size: 3rem;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+    .portfolio-change {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--green);
+      margin-top: 0.5rem;
+    }
+    .portfolio-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .btn-gold {
+      padding: 0.7rem 1.5rem;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+    .btn-gold:hover { background: var(--gold-light); }
+    .btn-outline {
+      padding: 0.7rem 1.5rem;
+      border: 1px solid rgba(212,175,55,0.3);
+      color: var(--gold);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-outline:hover { border-color: var(--gold); background: rgba(212,175,55,0.07); }
+
+    .holdings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .holding-card {
+      background: var(--navy-2);
+      border: 1px solid rgba(212,175,55,0.1);
+      padding: 1.5rem;
+      transition: border-color 0.2s;
+    }
+    .holding-card:hover { border-color: rgba(212,175,55,0.3); }
+    .holding-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+    .holding-crypto {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .holding-icon {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+    .holding-sym {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+    }
+    .holding-full { font-size: 0.75rem; color: var(--gray); }
+    .holding-change {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 2px;
+    }
+    .holding-change.up { background: rgba(76,175,80,0.15); color: var(--green); }
+    .holding-change.down { background: rgba(244,67,54,0.12); color: var(--red); }
+    .holding-amount {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      letter-spacing: 0.02em;
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .holding-value {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--gold);
+    }
+    .holding-bar-wrap {
+      height: 3px;
+      background: rgba(255,255,255,0.06);
+      margin-top: 1rem;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .holding-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+      border-radius: 2px;
+    }
+
+    /* ===========================
+       TRANSACTIONS TAB
+    =========================== */
+    .tx-filters {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 0.4rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray);
+      border: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      color: var(--gold);
+      border-color: rgba(212,175,55,0.4);
+    }
+    .tx-table-wrap {
+      background: var(--navy-2);
+      border: 1px solid rgba(212,175,55,0.1);
+      overflow: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    thead th {
+      text-align: left;
+      padding: 1rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: var(--gray);
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(212,175,55,0.08);
+    }
+    tbody td {
+      padding: 1rem 1.25rem;
+      font-size: 0.875rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      color: var(--gray-light);
+    }
+    tbody tr:hover td { background: rgba(212,175,55,0.03); }
+    tbody tr:last-child td { border-bottom: none; }
+    .tx-type {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.2rem 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+    .tx-type.compra { background: rgba(76,175,80,0.15); color: var(--green); }
+    .tx-type.venta { background: rgba(244,67,54,0.12); color: var(--red); }
+    .tx-status {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      padding: 0.2rem 0.6rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .tx-status.completada { background: rgba(76,175,80,0.12); color: var(--green); }
+    .tx-status.pendiente { background: rgba(255,152,0,0.12); color: var(--orange); }
+    .tx-status.procesando { background: rgba(212,175,55,0.12); color: var(--gold); }
+    .tx-crypto {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .tx-crypto-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+    }
+    .tx-amount { font-family: var(--font-mono); color: var(--white); }
+    .tx-hash {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--gray);
+      cursor: pointer;
+    }
+    .tx-hash:hover { color: var(--gold); }
+
+    /* ===========================
+       RATES TAB
+    =========================== */
+    .rates-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .rates-updated {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--gray);
+      letter-spacing: 0.1em;
+    }
+    .rates-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    .rate-card {
+      background: var(--navy-2);
+      border: 1px solid rgba(212,175,55,0.1);
+      padding: 1.75rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .rate-card:hover { border-color: rgba(212,175,55,0.35); transform: translateY(-2px); }
+    .rate-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+    .rate-crypto {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .rate-icon {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      border: 1px solid rgba(212,175,55,0.2);
+    }
+    .rate-sym {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      letter-spacing: 0.08em;
+    }
+    .rate-full { font-size: 0.75rem; color: var(--gray); }
+    .rate-24h {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+    }
+    .rate-24h.up { color: var(--green); background: rgba(76,175,80,0.1); }
+    .rate-24h.down { color: var(--red); background: rgba(244,67,54,0.1); }
+    .rate-price-usd {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--gray);
+      margin-bottom: 0.25rem;
+    }
+    .rate-price-dop {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .rate-divider {
+      height: 1px;
+      background: rgba(212,175,55,0.08);
+      margin: 1rem 0;
+    }
+    .rate-spread {
+      display: flex;
+      gap: 1.5rem;
+    }
+    .rate-bid, .rate-ask {
+      flex: 1;
+    }
+    .rate-spread-label {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.15em;
+      color: var(--gray);
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+    .rate-bid-val {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--green);
+    }
+    .rate-ask-val {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--red);
+    }
+
+    /* ===========================
+       TRADE TAB
+    =========================== */
+    .trade-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 1.5rem;
+    }
+    .trade-form-card {
+      background: var(--navy-2);
+      border: 1px solid rgba(212,175,55,0.12);
+      padding: 2rem;
+    }
+    .trade-type-tabs {
+      display: flex;
+      margin-bottom: 2rem;
+      border: 1px solid rgba(212,175,55,0.15);
+    }
+    .trade-type-btn {
+      flex: 1;
+      padding: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: background 0.2s, color 0.2s;
+    }
+    .trade-type-btn.buy {
+      color: var(--green);
+      background: rgba(76,175,80,0.08);
+    }
+    .trade-type-btn.buy.active, .trade-type-btn.buy:hover {
+      background: rgba(76,175,80,0.2);
+    }
+    .trade-type-btn.sell {
+      color: var(--red);
+      background: rgba(244,67,54,0.06);
+    }
+    .trade-type-btn.sell.active, .trade-type-btn.sell:hover {
+      background: rgba(244,67,54,0.18);
+    }
+    .trade-field {
+      margin-bottom: 1.25rem;
+    }
+    .trade-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      color: var(--gray);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+    .trade-select, .trade-input {
+      width: 100%;
+      background: var(--navy-3);
+      border: 1px solid rgba(212,175,55,0.15);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      padding: 0.85rem 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+    }
+    .trade-select:focus, .trade-input:focus { border-color: var(--gold); }
+    .trade-input::placeholder { color: var(--gray); }
+    .trade-conversion {
+      background: var(--navy-3);
+      border: 1px solid rgba(212,175,55,0.1);
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .trade-conv-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+    .trade-conv-val {
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: var(--gold);
+    }
+    .trade-submit {
+      width: 100%;
+      padding: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+    .trade-submit.buy-btn { background: var(--green); color: var(--white); }
+    .trade-submit.buy-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+    .trade-submit.sell-btn { background: var(--red); color: var(--white); }
+    .trade-submit.sell-btn:hover { opacity: 0.85; transform: translateY(-1px); }
+    .trade-notice {
+      margin-top: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--gray);
+      text-align: center;
+      line-height: 1.6;
+    }
+    .trade-info-card {
+      background: var(--navy-2);
+      border: 1px solid rgba(212,175,55,0.12);
+      padding: 1.75rem;
+    }
+    .trade-info-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.25rem;
+    }
+    .trade-info-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.85rem;
+    }
+    .trade-info-item:last-child { border-bottom: none; }
+    .trade-info-key { color: var(--gray); }
+    .trade-info-val { font-family: var(--font-mono); color: var(--gold); }
+    .trade-wa-box {
+      background: rgba(37,211,102,0.08);
+      border: 1px solid rgba(37,211,102,0.2);
+      padding: 1.25rem;
+      margin-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .wa-box-icon { font-size: 1.5rem; }
+    .wa-box-text { font-size: 0.85rem; color: var(--gray-light); }
+    .wa-box-link { color: #25d366; font-weight: 600; }
+
+    /* ===========================
+       COMMON WIDGETS
+    =========================== */
+    .widget-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .widget-more {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .widget-more:hover { text-decoration: underline; }
+
+    /* ===========================
+       MOBILE
+    =========================== */
+    .mob-nav { display: none; }
+    @media (max-width: 900px) {
+      .dash-layout { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        left: -100%;
+        top: 0; bottom: 0;
+        z-index: 200;
+        transition: left 0.3s;
+        width: var(--sidebar);
+      }
+      .sidebar.open { left: 0; }
+      .mob-overlay {
+        display: none;
+        position: fixed; inset: 0;
+        background: rgba(0,0,0,0.6);
+        z-index: 199;
+      }
+      .mob-overlay.open { display: block; }
+      .mob-nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 1.25rem;
+        background: var(--navy-2);
+        border-bottom: 1px solid rgba(212,175,55,0.1);
+      }
+      .mob-logo { font-family: var(--font-display); font-size: 1.5rem; color: var(--gold); letter-spacing: 0.12em; }
+      .mob-menu-btn { font-size: 1.3rem; color: var(--gold); }
+      .holdings-grid { grid-template-columns: repeat(2, 1fr); }
+      .rates-grid { grid-template-columns: 1fr; }
+      .trade-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 580px) {
+      .holdings-grid { grid-template-columns: 1fr; }
+      .portfolio-hero { flex-direction: column; }
+      .dash-content { padding: 1rem; }
+    }
+
+    /* Mini chart bars (CSS only) */
+    .mini-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 30px;
+      margin-top: 0.75rem;
+    }
+    .bar {
+      flex: 1;
+      background: rgba(212,175,55,0.2);
+      transition: background 0.2s;
+      border-radius: 1px;
+    }
+    .bar.up { background: rgba(76,175,80,0.4); }
+    .bar.highlight { background: var(--gold); }
+  </style>
+</head>
+<body>
+
+<!-- ==============================
+     LOGIN PAGE
+============================== -->
+<div id="loginPage">
+  <div class="login-box">
+    <div class="login-logo">JOMIGSA</div>
+    <div class="login-sub">Portal de cliente · OTC Crypto</div>
+    <div class="login-title">Iniciar sesión</div>
+    <div class="login-err" id="loginErr">Credenciales incorrectas. Intenta nuevamente.</div>
+    <div class="form-group">
+      <label class="form-label">Correo electrónico</label>
+      <input type="email" class="form-input" id="loginEmail" placeholder="tu@correo.com" value="demo@jomigsa.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Contraseña</label>
+      <input type="password" class="form-input" id="loginPass" placeholder="••••••••" value="demo123">
+    </div>
+    <button class="login-btn" onclick="doLogin()">Entrar al portal →</button>
+    <div class="login-hint">
+      Demo: <span>demo@jomigsa.com</span> / <span>demo123</span>
+    </div>
+  </div>
+</div>
+
+<!-- ==============================
+     DASHBOARD
+============================== -->
+<div id="dashPage">
+  <!-- Mobile overlay -->
+  <div class="mob-overlay" id="mobOverlay" onclick="closeSidebar()"></div>
+
+  <!-- Mobile top bar -->
+  <div class="mob-nav">
+    <div class="mob-logo">JOMIGSA</div>
+    <button class="mob-menu-btn" onclick="openSidebar()">☰</button>
+  </div>
+
+  <div class="dash-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">JOMIGSA</div>
+        <div class="sidebar-tagline">OTC · RD · Crypto</div>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar">M</div>
+        <div>
+          <div class="user-name">Miguel Fernández</div>
+          <div class="user-role">Cliente VIP</div>
+        </div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Principal</div>
+        <div class="nav-item active" onclick="switchTab('portfolio', this)">
+          <span class="nav-icon">📊</span> Portfolio
+        </div>
+        <div class="nav-item" onclick="switchTab('transactions', this)">
+          <span class="nav-icon">📋</span> Transacciones
+        </div>
+        <div class="nav-item" onclick="switchTab('rates', this)">
+          <span class="nav-icon">📈</span> Tasas de cambio
+        </div>
+        <div class="nav-item" onclick="switchTab('trade', this)">
+          <span class="nav-icon">⚡</span> Operar ahora
+        </div>
+        <div class="nav-section-label">Soporte</div>
+        <div class="nav-item" onclick="window.open('https://wa.me/18098802016','_blank')">
+          <span class="nav-icon">💬</span> WhatsApp soporte
+        </div>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="logout-btn" onclick="doLogout()">
+          <span>🚪</span> Cerrar sesión
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="dash-main">
+      <div class="dash-topbar">
+        <div class="topbar-title" id="topbarTitle">Portfolio</div>
+        <div class="topbar-right">
+          <div class="topbar-badge">🟢 En línea</div>
+          <div class="topbar-time" id="liveTime">--:--:--</div>
+        </div>
+      </div>
+
+      <div class="dash-content">
+
+        <!-- ===== PORTFOLIO TAB ===== -->
+        <div class="tab-panel active" id="tab-portfolio">
+          <div class="portfolio-hero">
+            <div>
+              <div class="portfolio-total-label">Balance total</div>
+              <div class="portfolio-total">RD$1,247,340</div>
+              <div class="portfolio-change">▲ +RD$24,850 (+2.03%) hoy</div>
+            </div>
+            <div class="portfolio-actions">
+              <button class="btn-gold" onclick="switchTab('trade', document.querySelector('[onclick*=trade]'))">⚡ Operar</button>
+              <button class="btn-outline" onclick="switchTab('transactions', document.querySelectorAll('.nav-item')[1])">Ver historial</button>
+            </div>
+          </div>
+
+          <div class="holdings-grid">
+            <!-- BTC -->
+            <div class="holding-card">
+              <div class="holding-header">
+                <div class="holding-crypto">
+                  <div class="holding-icon" style="background:rgba(247,147,26,0.15)">₿</div>
+                  <div>
+                    <div class="holding-sym">BTC</div>
+                    <div class="holding-full">Bitcoin</div>
+                  </div>
+                </div>
+                <div class="holding-change up">+2.4%</div>
+              </div>
+              <div class="holding-amount">0.0342 BTC</div>
+              <div class="holding-value">≈ RD$124,870</div>
+              <div class="holding-bar-wrap"><div class="holding-bar" style="width:40%"></div></div>
+            </div>
+            <!-- ETH -->
+            <div class="holding-card">
+              <div class="holding-header">
+                <div class="holding-crypto">
+                  <div class="holding-icon" style="background:rgba(98,126,234,0.15)">Ξ</div>
+                  <div>
+                    <div class="holding-sym">ETH</div>
+                    <div class="holding-full">Ethereum</div>
+                  </div>
+                </div>
+                <div class="holding-change up">+1.8%</div>
+              </div>
+              <div class="holding-amount">0.42 ETH</div>
+              <div class="holding-value">≈ RD$88,200</div>
+              <div class="holding-bar-wrap"><div class="holding-bar" style="width:28%"></div></div>
+            </div>
+            <!-- USDT -->
+            <div class="holding-card">
+              <div class="holding-header">
+                <div class="holding-crypto">
+                  <div class="holding-icon" style="background:rgba(38,161,123,0.15)">₮</div>
+                  <div>
+                    <div class="holding-sym">USDT</div>
+                    <div class="holding-full">Tether</div>
+                  </div>
+                </div>
+                <div class="holding-change up">+0.1%</div>
+              </div>
+              <div class="holding-amount">850 USDT</div>
+              <div class="holding-value">≈ RD$51,170</div>
+              <div class="holding-bar-wrap"><div class="holding-bar" style="width:16%"></div></div>
+            </div>
+            <!-- SOL -->
+            <div class="holding-card">
+              <div class="holding-header">
+                <div class="holding-crypto">
+                  <div class="holding-icon" style="background:rgba(153,69,255,0.15)">◎</div>
+                  <div>
+                    <div class="holding-sym">SOL</div>
+                    <div class="holding-full">Solana</div>
+                  </div>
+                </div>
+                <div class="holding-change down">-0.9%</div>
+              </div>
+              <div class="holding-amount">12.5 SOL</div>
+              <div class="holding-value">≈ RD$115,000</div>
+              <div class="holding-bar-wrap"><div class="holding-bar" style="width:37%"></div></div>
+            </div>
+            <!-- USDC -->
+            <div class="holding-card">
+              <div class="holding-header">
+                <div class="holding-crypto">
+                  <div class="holding-icon" style="background:rgba(39,117,202,0.15)">◎</div>
+                  <div>
+                    <div class="holding-sym">USDC</div>
+                    <div class="holding-full">USD Coin</div>
+                  </div>
+                </div>
+                <div class="holding-change up">+0.0%</div>
+              </div>
+              <div class="holding-amount">1,200 USDC</div>
+              <div class="holding-value">≈ RD$72,180</div>
+              <div class="holding-bar-wrap"><div class="holding-bar" style="width:23%"></div></div>
+            </div>
+            <!-- BNB -->
+            <div class="holding-card">
+              <div class="holding-header">
+                <div class="holding-crypto">
+                  <div class="holding-icon" style="background:rgba(240,185,11,0.15)">⬡</div>
+                  <div>
+                    <div class="holding-sym">BNB</div>
+                    <div class="holding-full">Binance Coin</div>
+                  </div>
+                </div>
+                <div class="holding-change up">+1.2%</div>
+              </div>
+              <div class="holding-amount">2.18 BNB</div>
+              <div class="holding-value">≈ RD$82,400</div>
+              <div class="holding-bar-wrap"><div class="holding-bar" style="width:26%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== TRANSACTIONS TAB ===== -->
+        <div class="tab-panel" id="tab-transactions">
+          <div class="tx-filters">
+            <button class="filter-btn active">Todas</button>
+            <button class="filter-btn">Compras</button>
+            <button class="filter-btn">Ventas</button>
+            <button class="filter-btn">Completadas</button>
+            <button class="filter-btn">Pendientes</button>
+          </div>
+          <div class="tx-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Tipo</th>
+                  <th>Cripto</th>
+                  <th>Cantidad</th>
+                  <th>Valor RD$</th>
+                  <th>Tasa</th>
+                  <th>Estado</th>
+                  <th>Ref.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>10 Abr 2025 · 21:34</td>
+                  <td><span class="tx-type compra">Compra</span></td>
+                  <td><div class="tx-crypto"><div class="tx-crypto-dot" style="background:#f7931a"></div>BTC</div></td>
+                  <td class="tx-amount">0.0120 BTC</td>
+                  <td class="tx-amount">RD$43,560</td>
+                  <td style="font-family:var(--font-mono);font-size:0.75rem;color:var(--gray)">RD$3,630,000</td>
+                  <td><span class="tx-status completada">Completada</span></td>
+                  <td class="tx-hash">JOM-2025-1048</td>
+                </tr>
+                <tr>
+                  <td>08 Abr 2025 · 21:12</td>
+                  <td><span class="tx-type venta">Venta</span></td>
+                  <td><div class="tx-crypto"><div class="tx-crypto-dot" style="background:#26a17b"></div>USDT</div></td>
+                  <td class="tx-amount">500 USDT</td>
+                  <td class="tx-amount">RD$30,100</td>
+                  <td style="font-family:var(--font-mono);font-size:0.75rem;color:var(--gray)">RD$60.20</td>
+                  <td><span class="tx-status completada">Completada</span></td>
+                  <td class="tx-hash">JOM-2025-1047</td>
+                </tr>
+                <tr>
+                  <td>07 Abr 2025 · 21:58</td>
+                  <td><span class="tx-type compra">Compra</span></td>
+                  <td><div class="tx-crypto"><div class="tx-crypto-dot" style="background:#9945ff"></div>SOL</div></td>
+                  <td class="tx-amount">5.00 SOL</td>
+                  <td class="tx-amount">RD$46,000</td>
+                  <td style="font-family:var(--font-mono);font-size:0.75rem;color:var(--gray)">RD$9,200</td>
+                  <td><span class="tx-status completada">Completada</span></td>
+                  <td class="tx-hash">JOM-2025-1046</td>
+                </tr>
+                <tr>
+                  <td>05 Abr 2025 · 21:05</td>
+                  <td><span class="tx-type compra">Compra</span></td>
+                  <td><div class="tx-crypto"><div class="tx-crypto-dot" style="background:#627eea"></div>ETH</div></td>
+                  <td class="tx-amount">0.15 ETH</td>
+                  <td class="tx-amount">RD$31,500</td>
+                  <td style="font-family:var(--font-mono);font-size:0.75rem;color:var(--gray)">RD$210,000</td>
+                  <td><span class="tx-status completada">Completada</span></td>
+                  <td class="tx-hash">JOM-2025-1045</td>
+                </tr>
+                <tr>
+                  <td>10 Abr 2025 · 22:01</td>
+                  <td><span class="tx-type compra">Compra</span></td>
+                  <td><div class="tx-crypto"><div class="tx-crypto-dot" style="background:#f0b90b"></div>BNB</div></td>
+                  <td class="tx-amount">1.00 BNB</td>
+                  <td class="tx-amount">RD$37,800</td>
+                  <td style="font-family:var(--font-mono);font-size:0.75rem;color:var(--gray)">RD$37,800</td>
+                  <td><span class="tx-status pendiente">Pendiente</span></td>
+                  <td class="tx-hash">JOM-2025-1049</td>
+                </tr>
+                <tr>
+                  <td>10 Abr 2025 · 21:47</td>
+                  <td><span class="tx-type venta">Venta</span></td>
+                  <td><div class="tx-crypto"><div class="tx-crypto-dot" style="background:#2775ca"></div>USDC</div></td>
+                  <td class="tx-amount">200 USDC</td>
+                  <td class="tx-amount">RD$12,030</td>
+                  <td style="font-family:var(--font-mono);font-size:0.75rem;color:var(--gray)">RD$60.15</td>
+                  <td><span class="tx-status procesando">Procesando</span></td>
+                  <td class="tx-hash">JOM-2025-1050</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- ===== RATES TAB ===== -->
+        <div class="tab-panel" id="tab-rates">
+          <div class="rates-header">
+            <div>
+              <div style="font-family:var(--font-mono);font-size:0.65rem;color:var(--gray);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.25rem">Tasas en tiempo real</div>
+              <div style="font-size:1.1rem;font-weight:600">Precios en pesos dominicanos</div>
+            </div>
+            <div class="rates-updated">Actualizado: 10 Abr 2025 · 21:00 AST</div>
+          </div>
+          <div class="rates-grid">
+            <!-- BTC -->
+            <div class="rate-card">
+              <div class="rate-header">
+                <div class="rate-crypto">
+                  <div class="rate-icon" style="background:rgba(247,147,26,0.1);border-color:rgba(247,147,26,0.3)">₿</div>
+                  <div>
+                    <div class="rate-sym">BTC</div>
+                    <div class="rate-full">Bitcoin</div>
+                  </div>
+                </div>
+                <div class="rate-24h up">▲ +2.4%</div>
+              </div>
+              <div class="rate-price-usd">USD $59,800</div>
+              <div class="rate-price-dop">RD$3,588,000</div>
+              <div class="mini-chart">
+                <div class="bar" style="height:40%"></div><div class="bar up" style="height:55%"></div><div class="bar" style="height:45%"></div><div class="bar up" style="height:65%"></div><div class="bar" style="height:60%"></div><div class="bar up" style="height:75%"></div><div class="bar highlight" style="height:90%"></div>
+              </div>
+              <div class="rate-divider"></div>
+              <div class="rate-spread">
+                <div class="rate-bid"><div class="rate-spread-label">Compramos</div><div class="rate-bid-val">RD$3,570,000</div></div>
+                <div class="rate-ask"><div class="rate-spread-label">Vendemos</div><div class="rate-ask-val">RD$3,605,000</div></div>
+              </div>
+            </div>
+            <!-- ETH -->
+            <div class="rate-card">
+              <div class="rate-header">
+                <div class="rate-crypto">
+                  <div class="rate-icon" style="background:rgba(98,126,234,0.1);border-color:rgba(98,126,234,0.3)">Ξ</div>
+                  <div>
+                    <div class="rate-sym">ETH</div>
+                    <div class="rate-full">Ethereum</div>
+                  </div>
+                </div>
+                <div class="rate-24h up">▲ +1.8%</div>
+              </div>
+              <div class="rate-price-usd">USD $3,490</div>
+              <div class="rate-price-dop">RD$209,400</div>
+              <div class="mini-chart">
+                <div class="bar" style="height:50%"></div><div class="bar up" style="height:60%"></div><div class="bar" style="height:55%"></div><div class="bar up" style="height:70%"></div><div class="bar" style="height:65%"></div><div class="bar up" style="height:80%"></div><div class="bar highlight" style="height:88%"></div>
+              </div>
+              <div class="rate-divider"></div>
+              <div class="rate-spread">
+                <div class="rate-bid"><div class="rate-spread-label">Compramos</div><div class="rate-bid-val">RD$207,500</div></div>
+                <div class="rate-ask"><div class="rate-spread-label">Vendemos</div><div class="rate-ask-val">RD$211,200</div></div>
+              </div>
+            </div>
+            <!-- USDT -->
+            <div class="rate-card">
+              <div class="rate-header">
+                <div class="rate-crypto">
+                  <div class="rate-icon" style="background:rgba(38,161,123,0.1);border-color:rgba(38,161,123,0.3)">₮</div>
+                  <div>
+                    <div class="rate-sym">USDT</div>
+                    <div class="rate-full">Tether</div>
+                  </div>
+                </div>
+                <div class="rate-24h up">▲ +0.1%</div>
+              </div>
+              <div class="rate-price-usd">USD $1.00</div>
+              <div class="rate-price-dop">RD$60.20</div>
+              <div class="mini-chart">
+                <div class="bar up" style="height:80%"></div><div class="bar up" style="height:82%"></div><div class="bar up" style="height:79%"></div><div class="bar up" style="height:81%"></div><div class="bar up" style="height:80%"></div><div class="bar up" style="height:82%"></div><div class="bar highlight" style="height:83%"></div>
+              </div>
+              <div class="rate-divider"></div>
+              <div class="rate-spread">
+                <div class="rate-bid"><div class="rate-spread-label">Compramos</div><div class="rate-bid-val">RD$59.80</div></div>
+                <div class="rate-ask"><div class="rate-spread-label">Vendemos</div><div class="rate-ask-val">RD$60.50</div></div>
+              </div>
+            </div>
+            <!-- SOL -->
+            <div class="rate-card">
+              <div class="rate-header">
+                <div class="rate-crypto">
+                  <div class="rate-icon" style="background:rgba(153,69,255,0.1);border-color:rgba(153,69,255,0.3)">◎</div>
+                  <div>
+                    <div class="rate-sym">SOL</div>
+                    <div class="rate-full">Solana</div>
+                  </div>
+                </div>
+                <div class="rate-24h down">▼ -0.9%</div>
+              </div>
+              <div class="rate-price-usd">USD $152</div>
+              <div class="rate-price-dop">RD$9,120</div>
+              <div class="mini-chart">
+                <div class="bar up" style="height:85%"></div><div class="bar" style="height:78%"></div><div class="bar up" style="height:80%"></div><div class="bar" style="height:72%"></div><div class="bar" style="height:68%"></div><div class="bar" style="height:65%"></div><div class="bar highlight" style="height:62%"></div>
+              </div>
+              <div class="rate-divider"></div>
+              <div class="rate-spread">
+                <div class="rate-bid"><div class="rate-spread-label">Compramos</div><div class="rate-bid-val">RD$9,050</div></div>
+                <div class="rate-ask"><div class="rate-spread-label">Vendemos</div><div class="rate-ask-val">RD$9,190</div></div>
+              </div>
+            </div>
+            <!-- USDC -->
+            <div class="rate-card">
+              <div class="rate-header">
+                <div class="rate-crypto">
+                  <div class="rate-icon" style="background:rgba(39,117,202,0.1);border-color:rgba(39,117,202,0.3)">◎</div>
+                  <div>
+                    <div class="rate-sym">USDC</div>
+                    <div class="rate-full">USD Coin</div>
+                  </div>
+                </div>
+                <div class="rate-24h up">▲ +0.0%</div>
+              </div>
+              <div class="rate-price-usd">USD $1.00</div>
+              <div class="rate-price-dop">RD$60.15</div>
+              <div class="mini-chart">
+                <div class="bar up" style="height:79%"></div><div class="bar up" style="height:80%"></div><div class="bar up" style="height:80%"></div><div class="bar up" style="height:79%"></div><div class="bar up" style="height:81%"></div><div class="bar up" style="height:80%"></div><div class="bar highlight" style="height:80%"></div>
+              </div>
+              <div class="rate-divider"></div>
+              <div class="rate-spread">
+                <div class="rate-bid"><div class="rate-spread-label">Compramos</div><div class="rate-bid-val">RD$59.75</div></div>
+                <div class="rate-ask"><div class="rate-spread-label">Vendemos</div><div class="rate-ask-val">RD$60.45</div></div>
+              </div>
+            </div>
+            <!-- BNB -->
+            <div class="rate-card">
+              <div class="rate-header">
+                <div class="rate-crypto">
+                  <div class="rate-icon" style="background:rgba(240,185,11,0.1);border-color:rgba(240,185,11,0.3)">⬡</div>
+                  <div>
+                    <div class="rate-sym">BNB</div>
+                    <div class="rate-full">Binance Coin</div>
+                  </div>
+                </div>
+                <div class="rate-24h up">▲ +1.2%</div>
+              </div>
+              <div class="rate-price-usd">USD $630</div>
+              <div class="rate-price-dop">RD$37,800</div>
+              <div class="mini-chart">
+                <div class="bar" style="height:55%"></div><div class="bar up" style="height:62%"></div><div class="bar" style="height:60%"></div><div class="bar up" style="height:70%"></div><div class="bar" style="height:68%"></div><div class="bar up" style="height:76%"></div><div class="bar highlight" style="height:84%"></div>
+              </div>
+              <div class="rate-divider"></div>
+              <div class="rate-spread">
+                <div class="rate-bid"><div class="rate-spread-label">Compramos</div><div class="rate-bid-val">RD$37,500</div></div>
+                <div class="rate-ask"><div class="rate-spread-label">Vendemos</div><div class="rate-ask-val">RD$38,100</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== TRADE TAB ===== -->
+        <div class="tab-panel" id="tab-trade">
+          <div class="trade-grid">
+            <div class="trade-form-card">
+              <div class="trade-type-tabs">
+                <button class="trade-type-btn buy active" id="buyBtn" onclick="setTradeType('buy')">▲ Comprar</button>
+                <button class="trade-type-btn sell" id="sellBtn" onclick="setTradeType('sell')">▼ Vender</button>
+              </div>
+              <div class="trade-field">
+                <label class="trade-label">Criptomoneda</label>
+                <select class="trade-select" id="tradeCrypto" onchange="updateConversion()">
+                  <option value="BTC" data-rate="3588000">Bitcoin (BTC)</option>
+                  <option value="ETH" data-rate="209400">Ethereum (ETH)</option>
+                  <option value="USDT" data-rate="60.20">Tether (USDT)</option>
+                  <option value="USDC" data-rate="60.15">USD Coin (USDC)</option>
+                  <option value="SOL" data-rate="9120">Solana (SOL)</option>
+                  <option value="BNB" data-rate="37800">BNB</option>
+                </select>
+              </div>
+              <div class="trade-field">
+                <label class="trade-label">Cantidad (en cripto)</label>
+                <input type="number" class="trade-input" id="tradeAmt" placeholder="Ej: 0.01" step="0.001" oninput="updateConversion()">
+              </div>
+              <div class="trade-field">
+                <label class="trade-label">Monto en RD$</label>
+                <input type="number" class="trade-input" id="tradeRD" placeholder="Ej: 5000" oninput="updateFromRD()">
+              </div>
+              <div class="trade-conversion">
+                <div class="trade-conv-label">Total estimado</div>
+                <div class="trade-conv-val" id="convResult">Ingresa un monto</div>
+              </div>
+              <button class="trade-submit buy-btn" id="tradeSubmitBtn" onclick="submitTrade()">
+                ⚡ Solicitar compra vía WhatsApp
+              </button>
+              <div class="trade-notice">
+                Las cotizaciones son referenciales. El precio final se confirma por WhatsApp durante la operación.
+              </div>
+            </div>
+            <div>
+              <div class="trade-info-card">
+                <div class="trade-info-title">Detalles de la operación</div>
+                <div class="trade-info-item">
+                  <span class="trade-info-key">Tasa actual BTC</span>
+                  <span class="trade-info-val">RD$3,588,000</span>
+                </div>
+                <div class="trade-info-item">
+                  <span class="trade-info-key">Horario OTC</span>
+                  <span class="trade-info-val">9 PM – 10 PM</span>
+                </div>
+                <div class="trade-info-item">
+                  <span class="trade-info-key">Tiempo respuesta</span>
+                  <span class="trade-info-val">&lt; 10 min</span>
+                </div>
+                <div class="trade-info-item">
+                  <span class="trade-info-key">Métodos de pago</span>
+                  <span class="trade-info-val">Transferencia / Efectivo</span>
+                </div>
+                <div class="trade-info-item">
+                  <span class="trade-info-key">Moneda</span>
+                  <span class="trade-info-val">RD$ (Pesos dominicanos)</span>
+                </div>
+              </div>
+              <div class="trade-wa-box">
+                <div class="wa-box-icon">📲</div>
+                <div class="wa-box-text">
+                  ¿Prefieres operarlo directamente?<br>
+                  <a href="https://wa.me/18098802016" class="wa-box-link" target="_blank">Escríbenos en WhatsApp →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /dash-content -->
+    </main>
+  </div><!-- /dash-layout -->
+</div><!-- /dashPage -->
+
+<script>
+  // ==============================
+  // LOGIN
+  // ==============================
+  const CREDS = { email: 'demo@jomigsa.com', pass: 'demo123' };
+
+  function doLogin() {
+    const email = document.getElementById('loginEmail').value.trim();
+    const pass = document.getElementById('loginPass').value;
+    const err = document.getElementById('loginErr');
+    if (email === CREDS.email && pass === CREDS.pass) {
+      err.classList.remove('show');
+      document.getElementById('loginPage').style.display = 'none';
+      document.getElementById('dashPage').style.display = 'block';
+      startClock();
+    } else {
+      err.classList.add('show');
+    }
+  }
+
+  // Allow enter key on login
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && document.getElementById('loginPage').style.display !== 'none') doLogin();
+  });
+
+  function doLogout() {
+    document.getElementById('dashPage').style.display = 'none';
+    document.getElementById('loginPage').style.display = 'flex';
+  }
+
+  // ==============================
+  // SIDEBAR (mobile)
+  // ==============================
+  function openSidebar() {
+    document.getElementById('sidebar').classList.add('open');
+    document.getElementById('mobOverlay').classList.add('open');
+  }
+  function closeSidebar() {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('mobOverlay').classList.remove('open');
+  }
+
+  // ==============================
+  // TABS
+  // ==============================
+  const tabNames = {
+    'portfolio': 'Portfolio',
+    'transactions': 'Transacciones',
+    'rates': 'Tasas de Cambio',
+    'trade': 'Operar Ahora'
+  };
+
+  function switchTab(tabId, navEl) {
+    document.querySelectorAll('.tab-panel').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+    if (navEl) navEl.classList.add('active');
+    document.getElementById('topbarTitle').textContent = tabNames[tabId] || tabId;
+    closeSidebar();
+  }
+
+  // ==============================
+  // CLOCK
+  // ==============================
+  function startClock() {
+    function tick() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2,'0');
+      const m = String(now.getMinutes()).padStart(2,'0');
+      const s = String(now.getSeconds()).padStart(2,'0');
+      document.getElementById('liveTime').textContent = `${h}:${m}:${s} AST`;
+    }
+    tick(); setInterval(tick, 1000);
+  }
+
+  // ==============================
+  // TRADE FORM
+  // ==============================
+  let tradeType = 'buy';
+
+  function setTradeType(type) {
+    tradeType = type;
+    document.getElementById('buyBtn').classList.toggle('active', type === 'buy');
+    document.getElementById('sellBtn').classList.toggle('active', type === 'sell');
+    const btn = document.getElementById('tradeSubmitBtn');
+    if (type === 'buy') {
+      btn.className = 'trade-submit buy-btn';
+      btn.textContent = '⚡ Solicitar compra vía WhatsApp';
+    } else {
+      btn.className = 'trade-submit sell-btn';
+      btn.textContent = '⚡ Solicitar venta vía WhatsApp';
+    }
+    updateConversion();
+  }
+
+  function getRate() {
+    const sel = document.getElementById('tradeCrypto');
+    return parseFloat(sel.options[sel.selectedIndex].getAttribute('data-rate'));
+  }
+
+  function updateConversion() {
+    const amt = parseFloat(document.getElementById('tradeAmt').value);
+    const rate = getRate();
+    const res = document.getElementById('convResult');
+    if (!isNaN(amt) && amt > 0) {
+      const total = (amt * rate).toLocaleString('es-DO', { minimumFractionDigits: 2 });
+      res.textContent = `RD$${total}`;
+      document.getElementById('tradeRD').value = (amt * rate).toFixed(2);
+    } else {
+      res.textContent = 'Ingresa un monto';
+    }
+  }
+
+  function updateFromRD() {
+    const rdVal = parseFloat(document.getElementById('tradeRD').value);
+    const rate = getRate();
+    const res = document.getElementById('convResult');
+    if (!isNaN(rdVal) && rdVal > 0) {
+      const cripto = rdVal / rate;
+      const sym = document.getElementById('tradeCrypto').value;
+      res.textContent = `${cripto.toFixed(6)} ${sym}`;
+      document.getElementById('tradeAmt').value = cripto.toFixed(6);
+    }
+  }
+
+  function submitTrade() {
+    const amt = document.getElementById('tradeAmt').value || '';
+    const sym = document.getElementById('tradeCrypto').value;
+    const total = document.getElementById('convResult').textContent;
+    const verb = tradeType === 'buy' ? 'comprar' : 'vender';
+    const msg = encodeURIComponent(`Hola JOMIGSA, quisiera ${verb} ${amt} ${sym} (${total}). ¿Está disponible?`);
+    window.open(`https://wa.me/18098802016?text=${msg}`, '_blank');
+  }
+
+  // Filter buttons (visual only)
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
